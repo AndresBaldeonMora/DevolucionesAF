@@ -1,6 +1,6 @@
 "use strict";
 const P=new URLSearchParams(location.search);
-const LINKS={github:"",linkedin:"",cv:""},QUALITY={checks:25};
+const LINKS={github:"https://github.com/AndresBaldeonMora",linkedin:"https://www.linkedin.com/in/andresbaldeonmora/",cv:""},QUALITY={checks:25};
 const T={es:{nav:["Portada","Contexto","Procesos","Requisitos","Historias","Reglas","Pruebas","Trazabilidad","Prototipo","Decisiones","Cómo lo hice"],fict:"Tienda Mirador es una empresa inventada. El análisis parte de una situación ficticia creada por mí.",theme:["Modo oscuro","Modo claro"],
 cj:["Lámina","Revisión","Fecha","Estado"],st:{approved:"✓ Aprobado",review:"● En revisión"},prio:{must:"Imprescindible",should:"Debería",could:"Podría"},
 start:"Empezar por el proceso TO-BE",what:"Qué es esto y qué no es",all:"Todos",search:"Buscar",priority:"Prioridad",state:"Estado",step:"Paso del proceso",none:"Ningún elemento cumple el filtro.",clear:"Quitar filtros",broken:c=>`El código ${c} no existe en este análisis. El enlace está roto o el elemento fue retirado.`,expand:"Ver detalle",
