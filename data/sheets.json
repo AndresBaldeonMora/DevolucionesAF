@@ -1,0 +1,74 @@
+[
+ {
+  "route": "",
+  "code": "DV-00",
+  "rev": "B",
+  "date": "2026-11-24"
+ },
+ {
+  "route": "contexto",
+  "code": "DV-01",
+  "rev": "B",
+  "date": "2026-11-24"
+ },
+ {
+  "route": "procesos",
+  "code": "DV-02",
+  "rev": "C",
+  "date": "2026-11-24"
+ },
+ {
+  "route": "requisitos",
+  "code": "DV-03",
+  "rev": "C",
+  "date": "2026-11-24"
+ },
+ {
+  "route": "historias",
+  "code": "DV-04",
+  "rev": "B",
+  "date": "2026-11-24"
+ },
+ {
+  "route": "reglas",
+  "code": "DV-05",
+  "rev": "C",
+  "date": "2026-11-24"
+ },
+ {
+  "route": "pruebas",
+  "code": "DV-06",
+  "rev": "B",
+  "date": "2026-11-24"
+ },
+ {
+  "route": "trazabilidad",
+  "code": "DV-07",
+  "rev": "B",
+  "date": "2026-11-24"
+ },
+ {
+  "route": "prototipo",
+  "code": "DV-08",
+  "rev": "B",
+  "date": "2026-11-24"
+ },
+ {
+  "route": "decisiones",
+  "code": "DV-09",
+  "rev": "C",
+  "date": "2026-11-18"
+ },
+ {
+  "route": "metodo",
+  "code": "DV-10",
+  "rev": "A",
+  "date": "2026-11-24"
+ },
+ {
+  "route": "caso",
+  "code": "DV-11",
+  "rev": "A",
+  "date": "2026-11-24"
+ }
+]

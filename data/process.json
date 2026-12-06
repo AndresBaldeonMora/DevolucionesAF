@@ -1,0 +1,609 @@
+{
+ "tobe": {
+  "lanes": [
+   {
+    "es": "Cliente",
+    "en": "Customer"
+   },
+   {
+    "es": "Atención al cliente",
+    "en": "Support"
+   },
+   {
+    "es": "Almacén",
+    "en": "Warehouse"
+   },
+   {
+    "es": "Finanzas",
+    "en": "Finance"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "S",
+    "type": "start",
+    "lane": 0,
+    "x": 50,
+    "label": {
+     "es": "",
+     "en": ""
+    }
+   },
+   {
+    "id": "T01",
+    "type": "task",
+    "lane": 0,
+    "x": 140,
+    "label": {
+     "es": "Solicitar devolución",
+     "en": "Request return"
+    },
+    "desc": {
+     "es": "El cliente elige el ítem, el motivo y declara el estado.",
+     "en": "Customer picks item, reason and condition."
+    },
+    "owner": {
+     "es": "Cliente",
+     "en": "Customer"
+    },
+    "io": {
+     "es": "Entrada: pedido entregado. Salida: solicitud.",
+     "en": "In: delivered order. Out: request."
+    }
+   },
+   {
+    "id": "T02",
+    "type": "task",
+    "lane": 1,
+    "x": 290,
+    "label": {
+     "es": "Validar plazo y categoría",
+     "en": "Check limit and category"
+    },
+    "desc": {
+     "es": "Comprobación automática antes de crear el caso.",
+     "en": "Automatic check before creating the case."
+    },
+    "owner": {
+     "es": "Atención al cliente",
+     "en": "Support"
+    },
+    "io": {
+     "es": "Entrada: solicitud. Salida: apta o no apta.",
+     "en": "In: request. Out: eligible or not."
+    }
+   },
+   {
+    "id": "G1",
+    "type": "gateway",
+    "lane": 1,
+    "x": 430,
+    "label": {
+     "es": "¿Apta?",
+     "en": "Eligible?"
+    },
+    "desc": {
+     "es": "Decide si la solicitud entra al flujo según plazo y categoría.",
+     "en": "Decides whether the request enters the flow, by limit and category."
+    },
+    "owner": {
+     "es": "Atención al cliente",
+     "en": "Support"
+    },
+    "io": {
+     "es": "Entrada: resultado de la validación. Salida: sigue o termina.",
+     "en": "In: check result. Out: continues or ends."
+    },
+    "rules": [
+     "RN-01",
+     "RN-05"
+    ]
+   },
+   {
+    "id": "E1",
+    "type": "end",
+    "lane": 0,
+    "x": 440,
+    "label": {
+     "es": "No apta",
+     "en": "Not eligible"
+    }
+   },
+   {
+    "id": "T03",
+    "type": "task",
+    "lane": 1,
+    "x": 560,
+    "label": {
+     "es": "Revisar solicitud",
+     "en": "Review request"
+    },
+    "desc": {
+     "es": "Un agente revisa motivo y fotos si las hay.",
+     "en": "An agent reviews reason and any photos."
+    },
+    "owner": {
+     "es": "Atención al cliente",
+     "en": "Support"
+    },
+    "io": {
+     "es": "Entrada: bandeja. Salida: aprobada u observada.",
+     "en": "In: inbox. Out: approved or flagged."
+    }
+   },
+   {
+    "id": "G2",
+    "type": "gateway",
+    "lane": 1,
+    "x": 680,
+    "label": {
+     "es": "¿Monto > S/ 1 000?",
+     "en": "Amount > S/ 1,000?"
+    },
+    "desc": {
+     "es": "Atención decide si el caso necesita al supervisor según el monto.",
+     "en": "Support decides from the amount whether a supervisor is needed."
+    },
+    "owner": {
+     "es": "Atención al cliente",
+     "en": "Support"
+    },
+    "io": {
+     "es": "Entrada: caso aprobado. Salida: con o sin supervisor.",
+     "en": "In: approved case. Out: with or without supervisor."
+    },
+    "rules": [
+     "RN-09"
+    ]
+   },
+   {
+    "id": "T04",
+    "type": "task",
+    "lane": 1,
+    "x": 800,
+    "label": {
+     "es": "Revisión de supervisor",
+     "en": "Supervisor review"
+    },
+    "desc": {
+     "es": "Solo cuando el monto supera S/ 1 000 (RN-09).",
+     "en": "Only above S/ 1,000 (RN-09)."
+    },
+    "owner": {
+     "es": "Atención al cliente",
+     "en": "Support"
+    },
+    "io": {
+     "es": "Entrada: caso aprobado. Salida: visto bueno.",
+     "en": "In: approved case. Out: sign-off."
+    }
+   },
+   {
+    "id": "T05",
+    "type": "task",
+    "lane": 0,
+    "x": 960,
+    "label": {
+     "es": "Enviar producto",
+     "en": "Send product"
+    },
+    "desc": {
+     "es": "El cliente entrega el paquete con la guía recibida.",
+     "en": "Customer hands over the parcel."
+    },
+    "owner": {
+     "es": "Cliente",
+     "en": "Customer"
+    },
+    "io": {
+     "es": "Entrada: guía. Salida: paquete.",
+     "en": "In: label. Out: parcel."
+    }
+   },
+   {
+    "id": "T06",
+    "type": "task",
+    "lane": 2,
+    "x": 1120,
+    "label": {
+     "es": "Recibir e inspeccionar",
+     "en": "Receive and inspect"
+    },
+    "desc": {
+     "es": "Almacén registra estado y empaque.",
+     "en": "Warehouse records condition."
+    },
+    "owner": {
+     "es": "Almacén",
+     "en": "Warehouse"
+    },
+    "io": {
+     "es": "Entrada: paquete. Salida: acta de recepción.",
+     "en": "In: parcel. Out: receipt record."
+    }
+   },
+   {
+    "id": "T07",
+    "type": "task",
+    "lane": 3,
+    "x": 1280,
+    "label": {
+     "es": "Reembolsar",
+     "en": "Refund"
+    },
+    "desc": {
+     "es": "Reembolso al medio de pago original.",
+     "en": "Refund to the original method."
+    },
+    "owner": {
+     "es": "Finanzas",
+     "en": "Finance"
+    },
+    "io": {
+     "es": "Entrada: recepción conforme. Salida: reembolso.",
+     "en": "In: conforming receipt. Out: refund."
+    }
+   },
+   {
+    "id": "E2",
+    "type": "end",
+    "lane": 3,
+    "x": 1400,
+    "label": {
+     "es": "Cerrada",
+     "en": "Closed"
+    }
+   }
+  ],
+  "flows": [
+   [
+    "S",
+    "T01",
+    "",
+    null
+   ],
+   [
+    "T01",
+    "T02",
+    "",
+    null
+   ],
+   [
+    "T02",
+    "G1",
+    "",
+    null
+   ],
+   [
+    "G1",
+    "E1",
+    "",
+    {
+     "es": "No",
+     "en": "No"
+    }
+   ],
+   [
+    "G1",
+    "T03",
+    "",
+    {
+     "es": "Sí",
+     "en": "Yes"
+    }
+   ],
+   [
+    "T03",
+    "G2",
+    "",
+    null
+   ],
+   [
+    "G2",
+    "T04",
+    "",
+    {
+     "es": "Sí",
+     "en": "Yes"
+    }
+   ],
+   [
+    "G2",
+    "T05",
+    "o",
+    {
+     "es": "No",
+     "en": "No"
+    }
+   ],
+   [
+    "T04",
+    "T05",
+    "m",
+    null
+   ],
+   [
+    "T05",
+    "T06",
+    "",
+    null
+   ],
+   [
+    "T06",
+    "T07",
+    "",
+    null
+   ],
+   [
+    "T07",
+    "E2",
+    "",
+    null
+   ]
+  ],
+  "callouts": [
+   {
+    "node": "T02",
+    "text": {
+     "es": "La validación pasa de una persona al sistema.",
+     "en": "Validation moves from a person to the system."
+    }
+   },
+   {
+    "node": "T04",
+    "text": {
+     "es": "Umbral de S/ 1 000: supuesto, pendiente de confirmar.",
+     "en": "S/ 1,000 threshold: assumption to be confirmed."
+    }
+   },
+   {
+    "node": "T07",
+    "text": {
+     "es": "El plazo cuenta desde la recepción, no desde la solicitud.",
+     "en": "The deadline starts at receipt, not at request."
+    }
+   }
+  ]
+ },
+ "asis": {
+  "lanes": [
+   {
+    "es": "Cliente",
+    "en": "Customer"
+   },
+   {
+    "es": "Atención al cliente",
+    "en": "Support"
+   },
+   {
+    "es": "Almacén",
+    "en": "Warehouse"
+   },
+   {
+    "es": "Finanzas",
+    "en": "Finance"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "S",
+    "type": "start",
+    "lane": 0,
+    "x": 50,
+    "label": {
+     "es": "",
+     "en": ""
+    }
+   },
+   {
+    "id": "A01",
+    "type": "task",
+    "lane": 0,
+    "x": 140,
+    "label": {
+     "es": "Llamar o escribir",
+     "en": "Call or write"
+    },
+    "desc": {
+     "es": "El cliente contacta sin formato definido.",
+     "en": "Customer gets in touch with no set format."
+    },
+    "owner": {
+     "es": "Cliente",
+     "en": "Customer"
+    },
+    "io": {
+     "es": "Entrada: reclamo. Salida: mensaje.",
+     "en": "In: complaint. Out: message."
+    }
+   },
+   {
+    "id": "A02",
+    "type": "task",
+    "lane": 1,
+    "x": 300,
+    "label": {
+     "es": "Anotar en hoja de cálculo",
+     "en": "Log in a spreadsheet"
+    },
+    "desc": {
+     "es": "El agente copia los datos a mano.",
+     "en": "Agent copies data by hand."
+    },
+    "owner": {
+     "es": "Atención al cliente",
+     "en": "Support"
+    },
+    "io": {
+     "es": "Entrada: mensaje. Salida: fila.",
+     "en": "In: message. Out: row."
+    }
+   },
+   {
+    "id": "A03",
+    "type": "task",
+    "lane": 1,
+    "x": 460,
+    "label": {
+     "es": "Preguntar plazo y estado",
+     "en": "Ask about date and state"
+    },
+    "desc": {
+     "es": "Ida y vuelta hasta completar datos.",
+     "en": "Back and forth until complete."
+    },
+    "owner": {
+     "es": "Atención al cliente",
+     "en": "Support"
+    },
+    "io": {
+     "es": "Entrada: fila. Salida: fila completa o no.",
+     "en": "In: row. Out: complete or not."
+    }
+   },
+   {
+    "id": "A04",
+    "type": "task",
+    "lane": 0,
+    "x": 620,
+    "label": {
+     "es": "Enviar producto",
+     "en": "Send product"
+    },
+    "desc": {
+     "es": "Sin guía ni aviso a almacén.",
+     "en": "No label, warehouse not told."
+    },
+    "owner": {
+     "es": "Cliente",
+     "en": "Customer"
+    },
+    "io": {
+     "es": "Entrada: indicación verbal. Salida: paquete.",
+     "en": "In: verbal instruction. Out: parcel."
+    }
+   },
+   {
+    "id": "A05",
+    "type": "task",
+    "lane": 2,
+    "x": 780,
+    "label": {
+     "es": "Recibir sin aviso previo",
+     "en": "Receive unannounced"
+    },
+    "desc": {
+     "es": "Almacén busca de quién es.",
+     "en": "Warehouse works out whose it is."
+    },
+    "owner": {
+     "es": "Almacén",
+     "en": "Warehouse"
+    },
+    "io": {
+     "es": "Entrada: paquete. Salida: correo a atención.",
+     "en": "In: parcel. Out: email."
+    }
+   },
+   {
+    "id": "A06",
+    "type": "task",
+    "lane": 3,
+    "x": 960,
+    "label": {
+     "es": "Pedir datos y reembolsar",
+     "en": "Ask data and refund"
+    },
+    "desc": {
+     "es": "Finanzas reconstruye el caso.",
+     "en": "Finance rebuilds the case."
+    },
+    "owner": {
+     "es": "Finanzas",
+     "en": "Finance"
+    },
+    "io": {
+     "es": "Entrada: correo. Salida: reembolso.",
+     "en": "In: email. Out: refund."
+    }
+   },
+   {
+    "id": "E",
+    "type": "end",
+    "lane": 3,
+    "x": 1140,
+    "label": {
+     "es": "Fin",
+     "en": "End"
+    }
+   }
+  ],
+  "flows": [
+   [
+    "S",
+    "A01",
+    "",
+    null
+   ],
+   [
+    "A01",
+    "A02",
+    "m",
+    null
+   ],
+   [
+    "A02",
+    "A03",
+    "",
+    null
+   ],
+   [
+    "A03",
+    "A04",
+    "m",
+    null
+   ],
+   [
+    "A04",
+    "A05",
+    "",
+    null
+   ],
+   [
+    "A05",
+    "A06",
+    "m",
+    null
+   ],
+   [
+    "A06",
+    "E",
+    "",
+    null
+   ]
+  ],
+  "callouts": [
+   {
+    "node": "A02",
+    "text": {
+     "es": "Sin identificador de caso.",
+     "en": "No case identifier."
+    }
+   },
+   {
+    "node": "A05",
+    "text": {
+     "es": "El paquete llega antes que la información.",
+     "en": "The parcel arrives before the information."
+    }
+   },
+   {
+    "node": "A06",
+    "text": {
+     "es": "Nadie mide el plazo de reembolso.",
+     "en": "Nobody tracks the refund deadline."
+    }
+   }
+  ]
+ }
+}

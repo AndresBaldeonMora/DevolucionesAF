@@ -1,0 +1,72 @@
+[
+ {
+  "id": "RN-01",
+  "text": {
+   "es": "Plazo de 15 días calendario desde la entrega.",
+   "en": "15 calendar days from delivery."
+  }
+ },
+ {
+  "id": "RN-02",
+  "text": {
+   "es": "El producto debe estar sin uso y con su empaque.",
+   "en": "The product must be unused and in its packaging."
+  }
+ },
+ {
+  "id": "RN-03",
+  "text": {
+   "es": "Toda solicitud indica un motivo de una lista cerrada.",
+   "en": "Every request states a reason from a closed list."
+  }
+ },
+ {
+  "id": "RN-04",
+  "text": {
+   "es": "Solo se devuelve un pedido en estado «entregado».",
+   "en": "Only delivered orders can be returned."
+  }
+ },
+ {
+  "id": "RN-05",
+  "text": {
+   "es": "Los productos de higiene personal no admiten devolución.",
+   "en": "Personal hygiene products cannot be returned."
+  }
+ },
+ {
+  "id": "RN-06",
+  "text": {
+   "es": "Un ítem tiene como máximo una solicitud abierta.",
+   "en": "An item has at most one open request."
+  }
+ },
+ {
+  "id": "RN-07",
+  "text": {
+   "es": "El reembolso va al mismo medio de pago en máximo 7 días hábiles desde la recepción en almacén.",
+   "en": "Refund goes to the same payment method within 7 business days of warehouse receipt."
+  }
+ },
+ {
+  "id": "RN-08",
+  "text": {
+   "es": "Si el almacén observa el producto, se informa al cliente antes de rechazar.",
+   "en": "If the warehouse flags the product, the customer is told before rejection."
+  }
+ },
+ {
+  "id": "RN-09",
+  "text": {
+   "es": "Devoluciones sobre S/ 1 000 requieren revisión de un supervisor.",
+   "en": "Returns above S/ 1,000 need supervisor review."
+  }
+ },
+ {
+  "id": "RN-10",
+  "text": {
+   "es": "Cada cambio de estado registra responsable, fecha y hora.",
+   "en": "Every status change records owner, date and time."
+  }
+ }
+]

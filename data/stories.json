@@ -1,0 +1,306 @@
+[
+ {
+  "id": "HU-001",
+  "as": {
+   "es": "cliente",
+   "en": "customer"
+  },
+  "want": {
+   "es": "saber si mi producto se puede devolver",
+   "en": "know whether my product can be returned"
+  },
+  "so_that": {
+   "es": "no enviar algo que será rechazado",
+   "en": "not send something that will be refused"
+  },
+  "acceptance": [
+   {
+    "given": {
+     "es": "un pedido entregado hace 20 días",
+     "en": "an order delivered 20 days ago"
+    },
+    "when": {
+     "es": "abro el detalle",
+     "en": "I open it"
+    },
+    "then": {
+     "es": "veo que el plazo venció",
+     "en": "I see the limit has passed"
+    }
+   },
+   {
+    "given": {
+     "es": "un pedido entregado hace 15 días",
+     "en": "an order delivered 15 days ago"
+    },
+    "when": {
+     "es": "abro el detalle",
+     "en": "I open it"
+    },
+    "then": {
+     "es": "veo que hoy es el último día para devolverlo",
+     "en": "I see today is the last day to return it"
+    }
+   }
+  ]
+ },
+ {
+  "id": "HU-002",
+  "as": {
+   "es": "agente de atención",
+   "en": "support agent"
+  },
+  "want": {
+   "es": "ver las solicitudes por antigüedad",
+   "en": "see requests by age"
+  },
+  "so_that": {
+   "es": "atender primero las que llevan más tiempo",
+   "en": "serve the oldest first"
+  },
+  "acceptance": [
+   {
+    "given": {
+     "es": "tres solicitudes pendientes",
+     "en": "three pending requests"
+    },
+    "when": {
+     "es": "abro la bandeja",
+     "en": "I open the inbox"
+    },
+    "then": {
+     "es": "la más antigua aparece primero",
+     "en": "the oldest comes first"
+    }
+   }
+  ]
+ },
+ {
+  "id": "HU-003",
+  "as": {
+   "es": "supervisor",
+   "en": "supervisor"
+  },
+  "want": {
+   "es": "revisar las devoluciones de monto alto",
+   "en": "review high-value returns"
+  },
+  "so_that": {
+   "es": "controlar el riesgo",
+   "en": "control risk"
+  },
+  "acceptance": [
+   {
+    "given": {
+     "es": "una devolución de S/ 1 200",
+     "en": "a S/ 1,200 return"
+    },
+    "when": {
+     "es": "atención la aprueba",
+     "en": "support approves it"
+    },
+    "then": {
+     "es": "queda esperando mi revisión",
+     "en": "it waits for my review"
+    }
+   },
+   {
+    "given": {
+     "es": "una devolución de S/ 900",
+     "en": "a S/ 900 return"
+    },
+    "when": {
+     "es": "atención la aprueba",
+     "en": "support approves it"
+    },
+    "then": {
+     "es": "sigue su curso sin pasar por mí",
+     "en": "it proceeds without coming to me"
+    }
+   }
+  ]
+ },
+ {
+  "id": "HU-004",
+  "as": {
+   "es": "operario de almacén",
+   "en": "warehouse worker"
+  },
+  "want": {
+   "es": "registrar cómo llegó el producto",
+   "en": "record how the product arrived"
+  },
+  "so_that": {
+   "es": "que finanzas sepa si reembolsar",
+   "en": "let finance know whether to refund"
+  },
+  "acceptance": [
+   {
+    "given": {
+     "es": "un paquete con solicitud aprobada",
+     "en": "a parcel with an approved request"
+    },
+    "when": {
+     "es": "registro «con uso»",
+     "en": "I record “used”"
+    },
+    "then": {
+     "es": "el caso queda observado y se avisa al cliente",
+     "en": "the case is flagged and the customer told"
+    }
+   },
+   {
+    "given": {
+     "es": "un paquete con solicitud aprobada",
+     "en": "a parcel with an approved request"
+    },
+    "when": {
+     "es": "registro «sin uso» y «con empaque»",
+     "en": "I record “unused” and “packaged”"
+    },
+    "then": {
+     "es": "el caso pasa a reembolso",
+     "en": "the case moves to refund"
+    }
+   }
+  ]
+ },
+ {
+  "id": "HU-005",
+  "as": {
+   "es": "analista de finanzas",
+   "en": "finance analyst"
+  },
+  "want": {
+   "es": "ver qué reembolsos toca ejecutar",
+   "en": "see which refunds are due"
+  },
+  "so_that": {
+   "es": "cumplir el plazo",
+   "en": "meet the deadline"
+  },
+  "acceptance": [
+   {
+    "given": {
+     "es": "una recepción conforme",
+     "en": "a conforming receipt"
+    },
+    "when": {
+     "es": "abro la lista",
+     "en": "I open the list"
+    },
+    "then": {
+     "es": "veo la fecha límite de reembolso",
+     "en": "I see the refund due date"
+    }
+   }
+  ]
+ },
+ {
+  "id": "HU-006",
+  "as": {
+   "es": "cliente",
+   "en": "customer"
+  },
+  "want": {
+   "es": "ver en qué estado está mi devolución",
+   "en": "see my return status"
+  },
+  "so_that": {
+   "es": "no tener que preguntar",
+   "en": "not have to ask"
+  },
+  "acceptance": [
+   {
+    "given": {
+     "es": "una devolución en camino",
+     "en": "a return in transit"
+    },
+    "when": {
+     "es": "entro a mi pedido",
+     "en": "I open my order"
+    },
+    "then": {
+     "es": "veo el estado y la fecha del último cambio",
+     "en": "I see status and last change date"
+    }
+   }
+  ]
+ },
+ {
+  "id": "HU-007",
+  "as": {
+   "es": "cliente",
+   "en": "customer"
+  },
+  "want": {
+   "es": "solicitar la devolución desde mi pedido",
+   "en": "request the return from my order"
+  },
+  "so_that": {
+   "es": "no tener que llamar por teléfono",
+   "en": "not have to phone"
+  },
+  "acceptance": [
+   {
+    "given": {
+     "es": "un pedido entregado hace 10 días",
+     "en": "an order delivered 10 days ago"
+    },
+    "when": {
+     "es": "pido la devolución",
+     "en": "I request a return"
+    },
+    "then": {
+     "es": "el sistema me muestra el plazo restante y el motivo obligatorio",
+     "en": "I see the days left and a required reason"
+    }
+   },
+   {
+    "given": {
+     "es": "un ítem con una solicitud abierta",
+     "en": "an item with an open request"
+    },
+    "when": {
+     "es": "pido otra devolución del mismo ítem",
+     "en": "I request another return for it"
+    },
+    "then": {
+     "es": "veo la solicitud existente y no se crea otra",
+     "en": "I see the existing request and none is created"
+    }
+   }
+  ]
+ },
+ {
+  "id": "HU-008",
+  "as": {
+   "es": "auditor interno",
+   "en": "internal auditor"
+  },
+  "want": {
+   "es": "reconstruir quién cambió cada estado",
+   "en": "rebuild who changed each status"
+  },
+  "so_that": {
+   "es": "explicar cualquier reembolso",
+   "en": "explain any refund"
+  },
+  "acceptance": [
+   {
+    "given": {
+     "es": "una devolución cerrada",
+     "en": "a closed return"
+    },
+    "when": {
+     "es": "consulto su historial",
+     "en": "I check its history"
+    },
+    "then": {
+     "es": "veo cada cambio con responsable y hora",
+     "en": "I see each change with owner and time"
+    }
+   }
+  ]
+ }
+]

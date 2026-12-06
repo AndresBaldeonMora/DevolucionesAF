@@ -1,0 +1,231 @@
+[
+ {
+  "id": "RF-012",
+  "title": {
+   "es": "El cliente solicita la devolución desde su pedido",
+   "en": "The customer requests a return from the order"
+  },
+  "priority": "must",
+  "process_step": "T01",
+  "rules": [
+   "RN-04",
+   "RN-06"
+  ],
+  "stories": [
+   "HU-007"
+  ],
+  "tests": [
+   "CP-031",
+   "CP-032"
+  ],
+  "status": "approved"
+ },
+ {
+  "id": "RF-001",
+  "title": {
+   "es": "El sistema valida el plazo antes de aceptar la solicitud",
+   "en": "The system checks the time limit before accepting"
+  },
+  "priority": "must",
+  "process_step": "T02",
+  "rules": [
+   "RN-01"
+  ],
+  "stories": [
+   "HU-001"
+  ],
+  "tests": [
+   "CP-021",
+   "CP-022"
+  ],
+  "status": "approved"
+ },
+ {
+  "id": "RF-002",
+  "title": {
+   "es": "El sistema excluye las categorías no retornables",
+   "en": "The system excludes non-returnable categories"
+  },
+  "priority": "must",
+  "process_step": "T02",
+  "rules": [
+   "RN-05"
+  ],
+  "stories": [
+   "HU-001"
+  ],
+  "tests": [
+   "CP-023"
+  ],
+  "status": "approved"
+ },
+ {
+  "id": "RF-003",
+  "title": {
+   "es": "El cliente elige un motivo y declara el estado del producto",
+   "en": "The customer picks a reason and declares condition"
+  },
+  "priority": "must",
+  "process_step": "T01",
+  "rules": [
+   "RN-02",
+   "RN-03"
+  ],
+  "stories": [
+   "HU-007"
+  ],
+  "tests": [
+   "CP-024"
+  ],
+  "status": "approved"
+ },
+ {
+  "id": "RF-004",
+  "title": {
+   "es": "Atención revisa las solicitudes en una bandeja ordenada por antigüedad",
+   "en": "Support reviews requests in an inbox sorted by age"
+  },
+  "priority": "must",
+  "process_step": "T03",
+  "rules": [
+   "RN-10"
+  ],
+  "stories": [
+   "HU-002"
+  ],
+  "tests": [
+   "CP-025"
+  ],
+  "status": "approved"
+ },
+ {
+  "id": "RF-005",
+  "title": {
+   "es": "Las devoluciones sobre S/ 1 000 pasan a un supervisor",
+   "en": "Returns above S/ 1,000 go to a supervisor"
+  },
+  "priority": "should",
+  "process_step": "T04",
+  "rules": [
+   "RN-09"
+  ],
+  "stories": [
+   "HU-003"
+  ],
+  "tests": [
+   "CP-026",
+   "CP-027"
+  ],
+  "status": "approved"
+ },
+ {
+  "id": "RF-006",
+  "title": {
+   "es": "Almacén registra la recepción y el estado del producto",
+   "en": "Warehouse records receipt and condition"
+  },
+  "priority": "must",
+  "process_step": "T06",
+  "rules": [
+   "RN-02",
+   "RN-08"
+  ],
+  "stories": [
+   "HU-004"
+  ],
+  "tests": [
+   "CP-028",
+   "CP-029"
+  ],
+  "status": "approved"
+ },
+ {
+  "id": "RF-007",
+  "title": {
+   "es": "Finanzas ejecuta el reembolso al medio de pago original",
+   "en": "Finance refunds to the original method"
+  },
+  "priority": "must",
+  "process_step": "T07",
+  "rules": [
+   "RN-07"
+  ],
+  "stories": [
+   "HU-005"
+  ],
+  "tests": [
+   "CP-030"
+  ],
+  "status": "approved"
+ },
+ {
+  "id": "RF-008",
+  "title": {
+   "es": "El cliente consulta el estado de su devolución",
+   "en": "The customer checks the return status"
+  },
+  "priority": "should",
+  "process_step": "T05",
+  "rules": [
+   "RN-10"
+  ],
+  "stories": [
+   "HU-006"
+  ],
+  "tests": [
+   "CP-033"
+  ],
+  "status": "approved"
+ },
+ {
+  "id": "RF-009",
+  "title": {
+   "es": "El sistema avisa por correo cada cambio de estado",
+   "en": "The system emails every status change"
+  },
+  "priority": "could",
+  "process_step": "T05",
+  "rules": [
+   "RN-10"
+  ],
+  "stories": [
+   "HU-006"
+  ],
+  "tests": [],
+  "status": "review"
+ },
+ {
+  "id": "RNF-001",
+  "title": {
+   "es": "Toda acción queda registrada y no se puede editar",
+   "en": "Every action is logged and cannot be edited"
+  },
+  "priority": "must",
+  "process_step": "T07",
+  "rules": [
+   "RN-10"
+  ],
+  "stories": [
+   "HU-008"
+  ],
+  "tests": [
+   "CP-034"
+  ],
+  "status": "approved"
+ },
+ {
+  "id": "RNF-002",
+  "title": {
+   "es": "La solicitud se puede completar desde un móvil de 360 px",
+   "en": "The request can be completed on a 360 px phone"
+  },
+  "priority": "should",
+  "process_step": "T01",
+  "rules": [],
+  "stories": [
+   "HU-007"
+  ],
+  "tests": [],
+  "status": "review"
+ }
+]

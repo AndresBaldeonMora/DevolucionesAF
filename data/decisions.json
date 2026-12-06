@@ -1,0 +1,84 @@
+{
+ "decisions": [
+  {
+   "date": "2026-11-09",
+   "what": {
+    "es": "El plazo se cuenta en días calendario.",
+    "en": "The limit is counted in calendar days."
+   },
+   "why": {
+    "es": "El cliente puede calcularlo solo.",
+    "en": "The customer can work it out."
+   },
+   "discarded": {
+    "es": "Días hábiles.",
+    "en": "Business days."
+   }
+  },
+  {
+   "date": "2026-11-12",
+   "what": {
+    "es": "La validación de plazo y categoría es automática.",
+    "en": "Limit and category checks are automatic."
+   },
+   "why": {
+    "es": "Es una regla sin criterio humano.",
+    "en": "No human judgement involved."
+   },
+   "discarded": {
+    "es": "Revisarlo en la bandeja.",
+    "en": "Checking it in the inbox."
+   }
+  },
+  {
+   "date": "2026-11-18",
+   "what": {
+    "es": "Se retiran RF-010 y RF-011 (cambios de producto).",
+    "en": "RF-010 and RF-011 (exchanges) removed."
+   },
+   "why": {
+    "es": "Cambiar por otro producto es otro proceso.",
+    "en": "Exchanges are another process."
+   },
+   "discarded": {
+    "es": "Incluir cambios en esta versión.",
+    "en": "Including exchanges now."
+   }
+  }
+ ],
+ "questions": [
+  {
+   "q": {
+    "es": "¿El umbral de S/ 1 000 es por ítem o por pedido?",
+    "en": "Is the S/ 1,000 threshold per item or per order?"
+   },
+   "to": {
+    "es": "Finanzas",
+    "en": "Finance"
+   },
+   "status": "open"
+  },
+  {
+   "q": {
+    "es": "¿Quién paga el envío de la devolución?",
+    "en": "Who pays return shipping?"
+   },
+   "to": {
+    "es": "Gerencia comercial",
+    "en": "Sales management"
+   },
+   "status": "open"
+  },
+  {
+   "q": {
+    "es": "¿Se piden fotos del producto?",
+    "en": "Are product photos required?"
+   },
+   "to": {
+    "es": "Atención al cliente",
+    "en": "Support"
+   },
+   "status": "answered"
+  }
+ ]
+}

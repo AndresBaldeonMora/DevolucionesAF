@@ -1,0 +1,386 @@
+[
+ {
+  "id": "CP-021",
+  "title": {
+   "es": "Plazo vigente el día 15",
+   "en": "Day 15 still valid"
+  },
+  "preconditions": {
+   "es": "Pedido entregado y sesión de cliente iniciada.",
+   "en": "Delivered order, customer signed in."
+  },
+  "steps": [
+   {
+    "es": "Abrir el pedido",
+    "en": "Open the order"
+   },
+   {
+    "es": "Pulsar «Devolver»",
+    "en": "Select “Return”"
+   }
+  ],
+  "expected": {
+   "es": "Se permite continuar.",
+   "en": "The flow continues."
+  },
+  "covers": [
+   "RF-001",
+   "RN-01"
+  ]
+ },
+ {
+  "id": "CP-022",
+  "title": {
+   "es": "Plazo vencido el día 16",
+   "en": "Day 16 expired"
+  },
+  "preconditions": {
+   "es": "Pedido entregado y sesión de cliente iniciada.",
+   "en": "Delivered order, customer signed in."
+  },
+  "steps": [
+   {
+    "es": "Abrir el pedido",
+    "en": "Open the order"
+   },
+   {
+    "es": "Pulsar «Devolver»",
+    "en": "Select “Return”"
+   }
+  ],
+  "expected": {
+   "es": "Se informa que el plazo venció.",
+   "en": "The limit is reported as passed."
+  },
+  "covers": [
+   "RF-001",
+   "RN-01"
+  ]
+ },
+ {
+  "id": "CP-023",
+  "title": {
+   "es": "Producto de higiene",
+   "en": "Hygiene product"
+  },
+  "preconditions": {
+   "es": "Pedido entregado y sesión de cliente iniciada.",
+   "en": "Delivered order, customer signed in."
+  },
+  "steps": [
+   {
+    "es": "Abrir el pedido",
+    "en": "Open the order"
+   },
+   {
+    "es": "Pulsar «Devolver»",
+    "en": "Select “Return”"
+   }
+  ],
+  "expected": {
+   "es": "El ítem no se puede seleccionar y se explica por qué.",
+   "en": "The item cannot be selected, with a reason."
+  },
+  "covers": [
+   "RF-002",
+   "RN-05"
+  ]
+ },
+ {
+  "id": "CP-024",
+  "title": {
+   "es": "Solicitud sin motivo",
+   "en": "No reason given"
+  },
+  "preconditions": {
+   "es": "Pedido entregado y sesión de cliente iniciada.",
+   "en": "Delivered order, customer signed in."
+  },
+  "steps": [
+   {
+    "es": "Pulsar «Devolver»",
+    "en": "Select “Return”"
+   },
+   {
+    "es": "Enviar sin elegir motivo",
+    "en": "Submit without a reason"
+   }
+  ],
+  "expected": {
+   "es": "No se envía; el motivo se marca como obligatorio.",
+   "en": "Not sent; reason marked required."
+  },
+  "covers": [
+   "RF-003",
+   "RN-03"
+  ]
+ },
+ {
+  "id": "CP-025",
+  "title": {
+   "es": "Orden de la bandeja",
+   "en": "Inbox order"
+  },
+  "preconditions": {
+   "es": "Tres solicitudes de fechas distintas.",
+   "en": "Three requests with different dates."
+  },
+  "steps": [
+   {
+    "es": "Abrir la bandeja",
+    "en": "Open the inbox"
+   }
+  ],
+  "expected": {
+   "es": "La más antigua aparece primero.",
+   "en": "Oldest first."
+  },
+  "covers": [
+   "RF-004"
+  ]
+ },
+ {
+  "id": "CP-026",
+  "title": {
+   "es": "Monto de S/ 1 000,00",
+   "en": "Amount of S/ 1,000.00"
+  },
+  "preconditions": {
+   "es": "Solicitud por S/ 1 000,00.",
+   "en": "Request for S/ 1,000.00."
+  },
+  "steps": [
+   {
+    "es": "Aprobar como atención",
+    "en": "Approve as support"
+   }
+  ],
+  "expected": {
+   "es": "No requiere supervisor.",
+   "en": "No supervisor needed."
+  },
+  "covers": [
+   "RF-005",
+   "RN-09"
+  ]
+ },
+ {
+  "id": "CP-027",
+  "title": {
+   "es": "Monto de S/ 1 000,01",
+   "en": "Amount of S/ 1,000.01"
+  },
+  "preconditions": {
+   "es": "Solicitud por S/ 1 000,01.",
+   "en": "Request for S/ 1,000.01."
+  },
+  "steps": [
+   {
+    "es": "Aprobar como atención",
+    "en": "Approve as support"
+   }
+  ],
+  "expected": {
+   "es": "Pasa a revisión de supervisor.",
+   "en": "Goes to supervisor."
+  },
+  "covers": [
+   "RF-005",
+   "RN-09"
+  ]
+ },
+ {
+  "id": "CP-028",
+  "title": {
+   "es": "Recepción conforme",
+   "en": "Conforming receipt"
+  },
+  "preconditions": {
+   "es": "Solicitud aprobada.",
+   "en": "Approved request."
+  },
+  "steps": [
+   {
+    "es": "Escanear el paquete",
+    "en": "Scan the parcel"
+   },
+   {
+    "es": "Marcar sin uso y con empaque",
+    "en": "Mark unused, packaged"
+   }
+  ],
+  "expected": {
+   "es": "Pasa a reembolso.",
+   "en": "Moves to refund."
+  },
+  "covers": [
+   "RF-006",
+   "RN-02"
+  ]
+ },
+ {
+  "id": "CP-029",
+  "title": {
+   "es": "Producto observado",
+   "en": "Flagged product"
+  },
+  "preconditions": {
+   "es": "Solicitud aprobada.",
+   "en": "Approved request."
+  },
+  "steps": [
+   {
+    "es": "Marcar «con uso»",
+    "en": "Mark “used”"
+   },
+   {
+    "es": "Escribir la observación",
+    "en": "Write the note"
+   }
+  ],
+  "expected": {
+   "es": "Se avisa al cliente antes de rechazar.",
+   "en": "Customer told before rejection."
+  },
+  "covers": [
+   "RF-006",
+   "RN-08"
+  ]
+ },
+ {
+  "id": "CP-030",
+  "title": {
+   "es": "Reembolso al medio original",
+   "en": "Refund to original method"
+  },
+  "preconditions": {
+   "es": "Recepción conforme con pago con tarjeta.",
+   "en": "Conforming receipt, paid by card."
+  },
+  "steps": [
+   {
+    "es": "Ejecutar el reembolso",
+    "en": "Run the refund"
+   }
+  ],
+  "expected": {
+   "es": "Va a la misma tarjeta y se muestra la fecha límite.",
+   "en": "Same card; due date shown."
+  },
+  "covers": [
+   "RF-007",
+   "RN-07"
+  ]
+ },
+ {
+  "id": "CP-031",
+  "title": {
+   "es": "Solicitud dentro del plazo",
+   "en": "Request within the limit"
+  },
+  "preconditions": {
+   "es": "Pedido entregado y sesión de cliente iniciada.",
+   "en": "Delivered order, customer signed in."
+  },
+  "steps": [
+   {
+    "es": "Abrir el pedido",
+    "en": "Open the order"
+   },
+   {
+    "es": "Pulsar «Devolver»",
+    "en": "Select “Return”"
+   },
+   {
+    "es": "Elegir motivo y enviar",
+    "en": "Pick reason and submit"
+   }
+  ],
+  "expected": {
+   "es": "Se crea la solicitud en estado «pendiente».",
+   "en": "Request created as pending."
+  },
+  "covers": [
+   "RF-012",
+   "RN-04"
+  ]
+ },
+ {
+  "id": "CP-032",
+  "title": {
+   "es": "Segunda solicitud del mismo ítem",
+   "en": "Second request for an item"
+  },
+  "preconditions": {
+   "es": "Ítem con solicitud abierta.",
+   "en": "Item with an open request."
+  },
+  "steps": [
+   {
+    "es": "Abrir el pedido",
+    "en": "Open the order"
+   },
+   {
+    "es": "Pulsar «Devolver»",
+    "en": "Select “Return”"
+   }
+  ],
+  "expected": {
+   "es": "Se muestra la solicitud existente; no se crea otra.",
+   "en": "Existing request shown; none created."
+  },
+  "covers": [
+   "RF-012",
+   "RN-06"
+  ]
+ },
+ {
+  "id": "CP-033",
+  "title": {
+   "es": "Consulta de estado",
+   "en": "Status lookup"
+  },
+  "preconditions": {
+   "es": "Devolución en curso.",
+   "en": "Return in progress."
+  },
+  "steps": [
+   {
+    "es": "Abrir el pedido",
+    "en": "Open the order"
+   }
+  ],
+  "expected": {
+   "es": "Se ve el estado y la fecha del último cambio.",
+   "en": "Status and last change date visible."
+  },
+  "covers": [
+   "RF-008"
+  ]
+ },
+ {
+  "id": "CP-034",
+  "title": {
+   "es": "Historial inalterable",
+   "en": "Immutable history"
+  },
+  "preconditions": {
+   "es": "Devolución cerrada.",
+   "en": "Closed return."
+  },
+  "steps": [
+   {
+    "es": "Intentar editar un registro",
+    "en": "Try to edit a log entry"
+   }
+  ],
+  "expected": {
+   "es": "La edición no está permitida.",
+   "en": "Editing is not allowed."
+  },
+  "covers": [
+   "RNF-001",
+   "RN-10"
+  ]
+ }
+]
